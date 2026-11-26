@@ -193,8 +193,8 @@
     eyeBallColor: '#4f46e5',
     logoKey: 'globe', // none | builtin key | custom
     customLogoDataUrl: null,
-    logoScale: 0.22, // 0.12 to 0.30
-    logoPadding: 1,
+    logoScale: 0.18, // 0.12 to 0.25 (safe for EC Level H)
+    logoPadding: 0.8,
     logoPlateShape: 'rounded', // rounded | circle | square | none
     excavateLogo: true,
     frameStyle: 'none', // none | minimal | header-plate | footer-bar
@@ -402,8 +402,8 @@
       case 'circle': {
         const cx = ox + 3.5;
         const cy = oy + 3.5;
-        outerPath = `M${cx - 3.5},${cy}a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0`;
-        innerCut = `M${cx - 2.5},${cy}a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0`;
+        outerPath = `M${cx - 3.5},${cy}a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0Z`;
+        innerCut = `M${cx - 2.5},${cy}a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0Z`;
         break;
       }
       case 'leaf':
@@ -506,10 +506,10 @@
 
     if (state.colorMode === 'linear') {
       const rad = (state.gradAngle * Math.PI) / 180;
-      const x1 = (50 - Math.cos(rad) * 50).toFixed(1) + '%';
-      const y1 = (50 - Math.sin(rad) * 50).toFixed(1) + '%';
-      const x2 = (50 + Math.cos(rad) * 50).toFixed(1) + '%';
-      const y2 = (50 + Math.sin(rad) * 50).toFixed(1) + '%';
+      const x1 = ((0.5 - Math.cos(rad) * 0.5) * totalW).toFixed(2);
+      const y1 = ((0.5 - Math.sin(rad) * 0.5) * totalH).toFixed(2);
+      const x2 = ((0.5 + Math.cos(rad) * 0.5) * totalW).toFixed(2);
+      const y2 = ((0.5 + Math.sin(rad) * 0.5) * totalH).toFixed(2);
       defs.push(
         `<linearGradient id="qrMainGrad" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" gradientUnits="userSpaceOnUse">`,
         `<stop offset="0%" stop-color="${state.fgColor1}"/>`,

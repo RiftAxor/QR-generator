@@ -392,14 +392,18 @@
     }
     const bits = ((data << 10) | rem) ^ 0x5412;
 
-    for (let i = 0; i <= 5; i++) modules[8][i] = (bits >>> i) & 1;
-    modules[8][7] = (bits >>> 6) & 1;
+    // Top-left format info: bit 0 is at (8,0) .. bit 7 at (8,8), bit 8 at (7,8) .. bit 14 at (0,8)
+    for (let i = 0; i <= 5; i++) modules[i][8] = (bits >>> i) & 1;
+    modules[7][8] = (bits >>> 6) & 1;
     modules[8][8] = (bits >>> 7) & 1;
-    modules[7][8] = (bits >>> 8) & 1;
-    for (let i = 9; i < 15; i++) modules[14 - i][8] = (bits >>> i) & 1;
+    modules[8][7] = (bits >>> 8) & 1;
+    for (let i = 9; i < 15; i++) modules[8][14 - i] = (bits >>> i) & 1;
 
-    for (let i = 0; i < 8; i++) modules[size - 1 - i][8] = (bits >>> i) & 1;
-    for (let i = 8; i < 15; i++) modules[8][size - 15 + i] = (bits >>> i) & 1;
+    // Top-right and bottom-left format info:
+    // bits 0..7 along row 8 from right edge (col = size - 1 - i)
+    // bits 8..14 along col 8 at bottom-left (row = size - 15 + i)
+    for (let i = 0; i < 8; i++) modules[8][size - 1 - i] = (bits >>> i) & 1;
+    for (let i = 8; i < 15; i++) modules[size - 15 + i][8] = (bits >>> i) & 1;
     modules[size - 8][8] = 1;
   }
 
