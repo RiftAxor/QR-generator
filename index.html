@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Matrix — Precision QR Code Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <circle cx="17.5" cy="17.5" r="3"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        Kinetic Matrix
+        <span class="brand-tag">Vector QR Studio</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="btnRandomize">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+        </svg>
+        Shuffle Style
+      </button>
+      <button type="button" class="btn" id="btnReset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Two-Column Workspace -->
+  <main class="studio-layout">
+
+    <!-- LEFT COLUMN: Customization Controls -->
+    <div class="controls-column">
+
+      <!-- 1. Content & Payload Section -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            Payload &amp; Content Type
+          </h2>
+          <span class="section-meta">ISO/IEC 18004 UTF-8</span>
+        </div>
+
+        <!-- Payload Type Selector -->
+        <div class="type-tabs" role="tablist">
+          <button type="button" class="type-tab active" data-type-tab="url">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            URL
+          </button>
+          <button type="button" class="type-tab" data-type-tab="text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 6.1H3M21 12.1H3M15.1 18H3"/></svg>
+            Text
+          </button>
+          <button type="button" class="type-tab" data-type-tab="wifi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+            Wi-Fi
+          </button>
+          <button type="button" class="type-tab" data-type-tab="vcard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+            vCard
+          </button>
+          <button type="button" class="type-tab" data-type-tab="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </button>
+          <button type="button" class="type-tab" data-type-tab="sms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            SMS
+          </button>
+        </div>
+
+        <!-- URL Pane -->
+        <div class="payload-pane active" id="pane-url">
+          <div class="field-group">
+            <label class="field-label" for="inputUrl">Destination Website URL</label>
+            <input type="url" id="inputUrl" class="input-text" value="https://kinetic-matrix.studio" placeholder="https://example.com" />
+          </div>
+        </div>
+
+        <!-- Text Pane -->
+        <div class="payload-pane" id="pane-text">
+          <div class="field-group">
+            <label class="field-label" for="inputText">Plain Text or Serial Key</label>
+            <textarea id="inputText" class="input-textarea" placeholder="Enter any text, note, or cryptographic token...">Designed with Kinetic Matrix QR Studio</textarea>
+          </div>
+        </div>
+
+        <!-- Wi-Fi Pane -->
+        <div class="payload-pane" id="pane-wifi">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="wifiSsid">Network Name (SSID)</label>
+              <input type="text" id="wifiSsid" class="input-text" value="Studio_5G_Fiber" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="wifiPass">Password</label>
+              <input type="text" id="wifiPass" class="input-text" value="kinetic2026" />
+            </div>
+            <div class="field-group full-width">
+              <label class="field-label" for="wifiEnc">Security Protocol</label>
+              <select id="wifiEnc" class="input-select">
+                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Open (No Password)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- vCard Pane -->
+        <div class="payload-pane" id="pane-vcard">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="vcardFirst">First Name</label>
+              <input type="text" id="vcardFirst" class="input-text" value="Elena" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vcardLast">Last Name</label>
+              <input type="text" id="vcardLast" class="input-text" value="Vance" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vcardOrg">Organization</label>
+              <input type="text" id="vcardOrg" class="input-text" value="Kinetic Design Lab" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vcardPhone">Phone</label>
+              <input type="tel" id="vcardPhone" class="input-text" value="+1 415 890 4321" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vcardEmail">Email</label>
+              <input type="email" id="vcardEmail" class="input-text" value="elena@kinetic.studio" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="vcardUrl">Website</label>
+              <input type="url" id="vcardUrl" class="input-text" value="https://kinetic.studio" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Pane -->
+        <div class="payload-pane" id="pane-email">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="emailTo">Recipient Email</label>
+              <input type="email" id="emailTo" class="input-text" value="hello@kinetic.studio" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="emailSubject">Subject Line</label>
+              <input type="text" id="emailSubject" class="input-text" value="Project Inquiry" />
+            </div>
+            <div class="field-group full-width">
+              <label class="field-label" for="emailBody">Message Body</label>
+              <textarea id="emailBody" class="input-textarea">Hi team, let us collaborate.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMS Pane -->
+        <div class="payload-pane" id="pane-sms">
+          <div class="form-grid">
+            <div class="field-group full-width">
+              <label class="field-label" for="smsPhone">Phone Number</label>
+              <input type="tel" id="smsPhone" class="input-text" value="+14158904321" />
+            </div>
+            <div class="field-group full-width">
+              <label class="field-label" for="smsMessage">SMS Text</label>
+              <textarea id="smsMessage" class="input-textarea">Confirmed for tomorrow at 10 AM.</textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Curated Style Themes -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            Style Themes
+          </h2>
+          <span class="section-meta">8 Curated Palettes</span>
+        </div>
+
+        <div class="preset-grid">
+          <button type="button" class="preset-card active" data-preset="obsidian">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #1e1b4b, #4338ca);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Obsidian Pro</div>
+              <div class="preset-sub">Rounded · Indigo</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="cyber">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #22d3ee, #a855f7);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Neon Pulse</div>
+              <div class="preset-sub">Dots · Dark Mode</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="emerald">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #064e3b, #10b981);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Emerald Mint</div>
+              <div class="preset-sub">Classy · Leaf</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="sunset">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #be123c, #f59e0b);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Solar Flare</div>
+              <div class="preset-sub">Fluid · Radial</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="monolith">
+            <span class="preset-swatch" style="background: #09090b;"></span>
+            <div class="preset-info">
+              <div class="preset-name">Swiss Mono</div>
+              <div class="preset-sub">Square · Pure</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="blueprint">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #0c4a6e, #38bdf8);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Architect</div>
+              <div class="preset-sub">Diamond · Cyan</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="royal">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #14110b, #fbbf24);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Velvet Gold</div>
+              <div class="preset-sub">Star · Luxury</div>
+            </div>
+          </button>
+          <button type="button" class="preset-card" data-preset="minimal">
+            <span class="preset-swatch" style="background: linear-gradient(135deg, #0f172a, #475569);"></span>
+            <div class="preset-info">
+              <div class="preset-name">Nordic Slate</div>
+              <div class="preset-sub">Vertical Bars</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Shape & Geometry Studio -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Shape &amp; Module Geometry
+          </h2>
+          <span class="section-meta">Vector Paths</span>
+        </div>
+
+        <!-- Data Module Patterns -->
+        <div class="shape-subsection">
+          <div class="subsection-label">Data Module Pattern</div>
+          <div class="shape-grid">
+            <button type="button" class="shape-btn" data-body-shape="square">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+              Square
+            </button>
+            <button type="button" class="shape-btn active" data-body-shape="rounded">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.6"/><rect x="13" y="3" width="8" height="8" rx="2.6"/><rect x="3" y="13" width="8" height="8" rx="2.6"/><rect x="13" y="13" width="8" height="8" rx="2.6"/></svg>
+              Rounded
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="dots">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="7" r="3.8"/><circle cx="17" cy="7" r="3.8"/><circle cx="7" cy="17" r="3.8"/><circle cx="17" cy="17" r="3.8"/></svg>
+              Dots
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="fluid">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v3H3V7a4 4 0 0 1 4-4zm-4 11h8v7H7a4 4 0 0 1-4-4v-3zm14 0a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+              Fluid
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="classy">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h4v4a4 4 0 0 1-4 4H3V7a4 4 0 0 1 4-4zm10 0h4v4a4 4 0 0 1-4 4h-4V7a4 4 0 0 1 4-4zM7 13h4v4a4 4 0 0 1-4 4H3v-4a4 4 0 0 1 4-4zm10 0h4v4a4 4 0 0 1-4 4h-4v-4a4 4 0 0 1 4-4z"/></svg>
+              Classy
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="diamond">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7,2.5 11.5,7 7,11.5 2.5,7"/><polygon points="17,2.5 21.5,7 17,11.5 12.5,7"/><polygon points="7,12.5 11.5,17 7,21.5 2.5,17"/><polygon points="17,12.5 21.5,17 17,21.5 12.5,17"/></svg>
+              Diamond
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="star">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L21.5 12l-6.9 3.2L12 22l-2.6-6.8L2.5 12l6.9-3.2L12 2z"/></svg>
+              Star
+            </button>
+            <button type="button" class="shape-btn" data-body-shape="bar-v">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="4.5" height="18" rx="2.2"/><rect x="10.2" y="3" width="4.5" height="11" rx="2.2"/><rect x="16.4" y="8" width="4.5" height="13" rx="2.2"/></svg>
+              Pill Bars
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Eye Outer Frame -->
+        <div class="shape-subsection">
+          <div class="subsection-label">Corner Eye Outer Frame</div>
+          <div class="shape-grid-6">
+            <button type="button" class="shape-btn" data-eye-frame="square">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="16" height="16"/></svg>
+              Square
+            </button>
+            <button type="button" class="shape-btn active" data-eye-frame="rounded">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="16" height="16" rx="4.5"/></svg>
+              Rounded
+            </button>
+            <button type="button" class="shape-btn" data-eye-frame="heavy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="16" height="16" rx="7"/></svg>
+              Squircle
+            </button>
+            <button type="button" class="shape-btn" data-eye-frame="circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/></svg>
+              Circle
+            </button>
+            <button type="button" class="shape-btn" data-eye-frame="leaf">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11 3h9v9a9 9 0 0 1-9 9H3v-9a9 9 0 0 1 8-9zm0 3a6 6 0 0 0-5 6v6h6a6 6 0 0 0 5-6V6h-6z"/></svg>
+              Leaf
+            </button>
+            <button type="button" class="shape-btn" data-eye-frame="double">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/></svg>
+              Fine
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Eye Inner Pupil -->
+        <div class="shape-subsection">
+          <div class="subsection-label">Corner Eye Center Pupil</div>
+          <div class="shape-grid-6">
+            <button type="button" class="shape-btn" data-eye-ball="square">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
+              Square
+            </button>
+            <button type="button" class="shape-btn active" data-eye-ball="rounded">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3.5"/></svg>
+              Rounded
+            </button>
+            <button type="button" class="shape-btn" data-eye-ball="circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6.2"/></svg>
+              Circle
+            </button>
+            <button type="button" class="shape-btn" data-eye-ball="diamond">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,4.5 19.5,12 12,19.5 4.5,12"/></svg>
+              Diamond
+            </button>
+            <button type="button" class="shape-btn" data-eye-ball="leaf">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5h7v7a7 7 0 0 1-7 7H5v-7a7 7 0 0 1 7-7z"/></svg>
+              Leaf
+            </button>
+            <button type="button" class="shape-btn" data-eye-ball="star">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l2.3 5.7L20 12l-5.7 2.3L12 20l-2.3-5.7L4 12l5.7-2.3L12 4z"/></svg>
+              Star
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Color & Gradient Studio -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Color &amp; Gradient Studio
+          </h2>
+          <div class="segmented-control">
+            <button type="button" class="segment-btn" data-color-mode="solid">Solid</button>
+            <button type="button" class="segment-btn active" data-color-mode="linear">Linear</button>
+            <button type="button" class="segment-btn" data-color-mode="radial">Radial</button>
+          </div>
+        </div>
+
+        <div class="color-pickers-grid">
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Primary Foreground</span>
+              <span class="color-field-hex" id="fgColor1Hex">#1E1B4B</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="fgColor1Input" value="#1e1b4b" aria-label="Primary Foreground Color" />
+            </div>
+          </div>
+
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Background Surface</span>
+              <span class="color-field-hex" id="bgColorHex">#FFFFFF</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="bgColorInput" value="#ffffff" aria-label="Background Surface Color" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradient Secondary Color & Angle -->
+        <div class="color-pickers-grid" id="gradientControlsGroup">
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Gradient End Color</span>
+              <span class="color-field-hex" id="fgColor2Hex">#4338CA</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="fgColor2Input" value="#4338ca" aria-label="Gradient End Color" />
+            </div>
+          </div>
+
+          <div class="field-group" style="justify-content: center; background: var(--bg-input); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div class="field-label">
+              <span>Gradient Angle</span>
+              <span class="field-value" id="gradAngleVal">135°</span>
+            </div>
+            <input type="range" id="gradAngleInput" class="range-slider" min="0" max="360" step="15" value="135" />
+          </div>
+        </div>
+
+        <!-- Transparent Background Toggle -->
+        <div class="toggle-row">
+          <span class="toggle-label">Transparent Background (PNG / SVG cutout)</span>
+          <label class="switch">
+            <input type="checkbox" id="transparentBgToggle" />
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <!-- Independent Corner Eye Colors -->
+        <div class="toggle-row">
+          <span class="toggle-label">Custom Corner Eye Colors</span>
+          <label class="switch">
+            <input type="checkbox" id="customEyesToggle" checked />
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+
+        <div class="color-pickers-grid" id="customEyePickers">
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Eye Outer Frame</span>
+              <span class="color-field-hex" id="eyeFrameColorHex">#1E1B4B</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="eyeFrameColorInput" value="#1e1b4b" aria-label="Eye Frame Color" />
+            </div>
+          </div>
+
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Eye Inner Pupil</span>
+              <span class="color-field-hex" id="eyeBallColorHex">#4F46E5</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="eyeBallColorInput" value="#4f46e5" aria-label="Eye Pupil Color" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Center Logo & Brand Mark -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Logo &amp; Center Emblem
+          </h2>
+          <span class="section-meta">Auto Module Excavation</span>
+        </div>
+
+        <div class="subsection-label">Built-in Vector Emblems</div>
+        <div class="logo-presets-grid">
+          <button type="button" class="logo-preset-btn" data-logo-key="none" aria-label="No Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn active" data-logo-key="globe" aria-label="Globe Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="wifi" aria-label="Wi-Fi Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1.5" fill="#0ea5e9"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="bolt" aria-label="Bolt Logo">
+            <svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-12h-6.5L13 2z"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="star" aria-label="Star Logo">
+            <svg viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.5z"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="heart" aria-label="Heart Logo">
+            <svg viewBox="0 0 24 24" fill="#ef4444"><path d="M12 21s-7.5-4.65-9.5-9.3C1.1 8.1 3.4 4.5 7 4.5c2.1 0 3.9 1.2 5 2.8 1.1-1.6 2.9-2.8 5-2.8 3.6 0 5.9 3.6 4.5 7.2-2 4.65-9.5 9.3-9.5 9.3z"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="mail" aria-label="Mail Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="link" aria-label="Link Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button type="button" class="logo-preset-btn" data-logo-key="shield" aria-label="Shield Logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2"><path d="M12 2.5l8 3.5v5.5c0 5.2-3.4 9.7-8 11-4.6-1.3-8-5.8-8-11V6l8-3.5z"/><path d="M9 12.2l2.1 2.1 4.2-4.3"/></svg>
+          </button>
+        </div>
+
+        <!-- Custom Image Upload -->
+        <div class="upload-dropzone" id="logoDropzone">
+          <div class="upload-info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="uploadedLogoName">Upload custom logo (PNG, SVG, JPG, WebP)</span>
+          </div>
+          <span class="brand-tag">Browse</span>
+          <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <div class="field-label">
+              <span>Logo Scale</span>
+              <span class="field-value" id="logoScaleVal">22%</span>
+            </div>
+            <input type="range" id="logoScaleInput" class="range-slider" min="12" max="28" step="1" value="22" />
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Clearance Border</span>
+              <span class="field-value" id="logoPaddingVal">1u</span>
+            </div>
+            <input type="range" id="logoPaddingInput" class="range-slider" min="0" max="2.5" step="0.5" value="1" />
+          </div>
+        </div>
+
+        <div class="subsection-label" style="margin-top: 14px;">Logo Plate Backdrop</div>
+        <div class="shape-grid">
+          <button type="button" class="shape-btn active" data-logo-plate="rounded">Rounded</button>
+          <button type="button" class="shape-btn" data-logo-plate="circle">Circle</button>
+          <button type="button" class="shape-btn" data-logo-plate="square">Square</button>
+          <button type="button" class="shape-btn" data-logo-plate="none">None</button>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label">Excavate Overlapping Modules Behind Logo</span>
+          <label class="switch">
+            <input type="checkbox" id="excavateLogoToggle" checked />
+            <span class="slider-toggle"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 6. Flat Architectural Frames & Matrix Precision -->
+      <section class="panel-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+            Card Frame &amp; Matrix Precision
+          </h2>
+          <span class="section-meta">Architectural Plates</span>
+        </div>
+
+        <div class="subsection-label">Card Frame Layout</div>
+        <div class="shape-grid">
+          <button type="button" class="shape-btn active" data-frame-style="none">None</button>
+          <button type="button" class="shape-btn" data-frame-style="minimal">Outline Border</button>
+          <button type="button" class="shape-btn" data-frame-style="header-plate">Header Plate</button>
+          <button type="button" class="shape-btn" data-frame-style="footer-bar">Footer Bar</button>
+        </div>
+
+        <div class="form-grid" id="frameDetailsGroup" style="margin-top: 12px; display: none;">
+          <div class="field-group">
+            <label class="field-label" for="frameLabelInput">Plate Label</label>
+            <input type="text" id="frameLabelInput" class="input-text" value="SCAN ACCESS KEY" maxlength="24" />
+          </div>
+          <div class="color-field">
+            <div class="color-field-info">
+              <span class="color-field-name">Frame Plate Color</span>
+              <span class="color-field-hex" id="frameAccentHex">#1E1B4B</span>
+            </div>
+            <div class="color-input-wrap">
+              <input type="color" id="frameAccentInput" value="#1e1b4b" aria-label="Frame Accent Color" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 16px;">
+          <div class="field-group">
+            <div class="field-label">Error Correction Redundancy</div>
+            <div class="segmented-control" style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr);">
+              <button type="button" class="segment-btn" data-ec-level="L">L (7%)</button>
+              <button type="button" class="segment-btn" data-ec-level="M">M (15%)</button>
+              <button type="button" class="segment-btn" data-ec-level="Q">Q (25%)</button>
+              <button type="button" class="segment-btn active" data-ec-level="H">H (30%)</button>
+            </div>
+          </div>
+
+          <div class="field-group" style="justify-content: center;">
+            <div class="field-label">
+              <span>Quiet Zone Margin</span>
+              <span class="field-value" id="quietZoneVal">3 modules</span>
+            </div>
+            <input type="range" id="quietZoneInput" class="range-slider" min="1" max="6" step="1" value="3" />
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Sticky Live Stage & Export Studio -->
+    <aside class="preview-column">
+      <div class="stage-card">
+        <div class="stage-topbar">
+          <div class="scannability-pill" id="scannabilityPill">
+            <span class="status-dot"></span>
+            <span id="scannabilityText">Optimal Scannability</span>
+          </div>
+          <div class="matrix-specs">
+            <span class="spec-badge" id="specVersion">v3 · Mask 2</span>
+          </div>
+        </div>
+
+        <!-- Live Vector Viewport -->
+        <div class="qr-viewport">
+          <div class="qr-render-box" id="qrRenderBox">
+            <!-- Dynamically injected vector SVG -->
+          </div>
+        </div>
+
+        <!-- Matrix Telemetry Readout -->
+        <div class="telemetry-bar">
+          <div class="telemetry-item">
+            <span class="telemetry-label">Contrast Ratio</span>
+            <span class="telemetry-val" id="telemetryContrast">14.2:1</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Grid Density</span>
+            <span class="telemetry-val" id="telemetryMatrix">29 × 29</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">EC Recovery</span>
+            <span class="telemetry-val" id="telemetryRecovery">~30% (H)</span>
+          </div>
+        </div>
+
+        <!-- Export Resolution & Download Studio -->
+        <div class="export-controls">
+          <div class="field-label">
+            <span>Raster Export Resolution</span>
+            <div class="segmented-control">
+              <button type="button" class="segment-btn" data-export-size="600">600px</button>
+              <button type="button" class="segment-btn active" data-export-size="1200">1200px</button>
+              <button type="button" class="segment-btn" data-export-size="2400">2400px (4K)</button>
+            </div>
+          </div>
+
+          <div class="export-row">
+            <button type="button" class="btn btn-primary" id="btnDownloadPng">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download PNG
+            </button>
+            <button type="button" class="btn" id="btnDownloadSvg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              Export Vector SVG
+            </button>
+          </div>
+
+          <button type="button" class="btn" id="btnCopyClipboard" style="width: 100%;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy High-Res Image to Clipboard
+          </button>
+
+          <div class="status-banner" id="statusBanner"></div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="qr-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
